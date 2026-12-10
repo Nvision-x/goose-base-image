@@ -14,7 +14,7 @@ RUN --mount=type=cache,target=/go/pkg/mod \
     && mkdir -p /out \
     && find /go/bin -type f -name goose -exec cp {} /out/goose \;
 
-FROM alpine:3.24
+FROM alpine:3.25
 ARG GOOSE_VERSION
 # inherited by every service image, so `docker inspect` tells which goose it carries
 LABEL io.nvisionx.goose.version=${GOOSE_VERSION}
